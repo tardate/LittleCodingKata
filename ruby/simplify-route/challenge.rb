@@ -2,11 +2,7 @@
 
 def simplifyRoute(directions)
   result = directions.join('')
-  loop do
-    previous = result
-    result = previous.gsub(/NS|SN|EW|WE/, '')
-    break if result == previous
-  end
+  loop { break unless result.gsub!(/NS|SN|EW|WE/, '') }
   result.split('')
 end
 

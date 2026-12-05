@@ -73,6 +73,29 @@ Result:
 ["N", "E", "S", "W"]
 ```
 
+### Simplifying the Code
+
+The code is a bit cumbersome. We can eliminate manually tracking previous/next values by
+switching from
+[String#gsub](https://ruby-doc.org/core-3.1.1/String.html#method-i-gsub)
+to
+[String#gsub!](https://ruby-doc.org/core-3.1.1/String.html#method-i-gsub-21),
+since it tells us whether replacements were made:
+
+```ruby
+def simplifyRoute(directions)
+  result = directions.join('')
+  loop { break unless result.gsub!(/NS|SN|EW|WE/, '') }
+  result.split('')
+end
+```
+
+### A Better Approach?
+
+This approach is pretty good for simple cases. But for extended directions prone to significant simplification, the performance will suffer from the looping and repeated string modification.
+
+So is there a one-pass approach that is still able to deal with repeated cancellation?
+
 ### Tests
 
 I've setup some validation in [test_challenge.rb](./test_challenge.rb):
@@ -101,3 +124,4 @@ Final code is in [challenge.rb](./challenge.rb):
 
 * [cassidoo's interview question of the week (2026-11-30)](https://cassidoo.co/newsletter/2026-11-30/)
 * [Ruby: String#gsub](https://ruby-doc.org/core-3.1.1/String.html#method-i-gsub)
+* [Ruby: String#gsub!](https://ruby-doc.org/core-3.1.1/String.html#method-i-gsub-21)
