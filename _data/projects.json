@@ -1,4 +1,13 @@
 {
+    "/ruby/simplify-route/": {
+        "id": 500,
+        "title": "simplifyRoute",
+        "summary": "Using ruby to simplify a hiking route: cassidoo's interview question of the week (2026-11-30).",
+        "tags": [
+            "Ruby",
+            "cassidoo"
+        ]
+    },
     "/ruby/rails-security-guide/": {
         "id": 499,
         "title": "The Securing Rails Applications Guide",

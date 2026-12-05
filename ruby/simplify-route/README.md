@@ -1,4 +1,4 @@
-# #xxx simplifyRoute
+# #500 simplifyRoute
 
 Using ruby to simplify a hiking route: cassidoo's interview question of the week (2026-11-30).
 
