@@ -4,6 +4,10 @@ Using Copilot CLI to build a simple app to find gift suggestions based on my 5-s
 
 ## Notes
 
+> **Note**: as of Oct-2026, this app no longer works since Goodreads have retired the RSS feeds.
+> See their [announcement here](https://help.goodreads.com/s/announcements/a03ar00001MMNGwAAP/rss-feeds-have-been-retired).
+> I don't think I'll try to fix this as since they also retired the API, the remaining solution is back to basic screen-scraping.
+
 I did it again: gifted a book that someone already had.
 
 Crazy thing is we both use [Goodreads](https://www.goodreads.com/)
