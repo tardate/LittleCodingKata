@@ -3,29 +3,39 @@ require 'minitest/autorun'
 require './challenge'
 
 
-class TestChallenge < Minitest::Test
-  def exec_test_case(given, expected)
-    result = simplifyRoute(given)
-    if expected.nil?
-      assert_nil result
-    else
-      assert_equal expected, result
-    end
-  end
-
+class TestChallengeV1 < Minitest::Test
   def test_example1
-    exec_test_case(["N", "E", "W", "S", "W"], ["W"])
+    assert_equal ["W"], simplifyRouteV1(["N", "E", "W", "S", "W"])
   end
 
   def test_example2
-    exec_test_case(["N", "N", "S", "E", "W", "W"], ["N", "W"])
+    assert_equal ["N", "W"], simplifyRouteV1(["N", "N", "S", "E", "W", "W"])
   end
 
   def test_example3
-    exec_test_case(["N", "E", "W", "S"], [])
+    assert_equal [], simplifyRouteV1(["N", "E", "W", "S"])
   end
 
   def test_example4
-    exec_test_case(["N", "E", "S", "W"], ["N", "E", "S", "W"] )
+    assert_equal ["N", "E", "S", "W"], simplifyRouteV1(["N", "E", "S", "W"])
+  end
+end
+
+
+class TestChallenge < Minitest::Test
+  def test_example1
+    assert_equal ["W"], simplifyRoute(["N", "E", "W", "S", "W"])
+  end
+
+  def test_example2
+    assert_equal ["N", "W"], simplifyRoute(["N", "N", "S", "E", "W", "W"])
+  end
+
+  def test_example3
+    assert_equal [], simplifyRoute(["N", "E", "W", "S"])
+  end
+
+  def test_example4
+    assert_equal ["N", "E", "S", "W"], simplifyRoute(["N", "E", "S", "W"])
   end
 end
