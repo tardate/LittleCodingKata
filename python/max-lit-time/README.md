@@ -129,11 +129,11 @@ I've setup some validation in [test_challenge.py](./test_challenge.py):
 
 ```sh
 $ ./test_challenge.py
-....x...
+....
 ----------------------------------------------------------------------
-Ran 8 tests in 0.000s
+Ran 4 tests in 0.000s
 
-OK (expected failures=1)
+OK
 ```
 
 ### Final Code
@@ -146,18 +146,6 @@ from sys import argv
 from sys import stderr
 import json
 
-
-def maxLitTimeLPT(lanterns, batteries):
-    sorted_batteries = sorted(batteries, reverse=True)
-    light_charges = [0] * lanterns
-    battery_assignments = [[] for _ in range(lanterns)]
-
-    for duration in sorted_batteries:
-        on_the_blink = light_charges.index(min(light_charges))
-        battery_assignments[on_the_blink].append(duration)
-        light_charges[on_the_blink] += duration
-
-    return min(light_charges)
 
 def maxLitTime(lanterns, batteries):
     if len(batteries) < lanterns:

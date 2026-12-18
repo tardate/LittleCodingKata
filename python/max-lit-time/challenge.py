@@ -4,18 +4,6 @@ from sys import stderr
 import json
 
 
-def maxLitTimeLPT(lanterns, batteries):
-    sorted_batteries = sorted(batteries, reverse=True)
-    light_charges = [0] * lanterns
-    battery_assignments = [[] for _ in range(lanterns)]
-
-    for duration in sorted_batteries:
-        on_the_blink = light_charges.index(min(light_charges))
-        battery_assignments[on_the_blink].append(duration)
-        light_charges[on_the_blink] += duration
-
-    return min(light_charges)
-
 def maxLitTime(lanterns, batteries):
     if len(batteries) < lanterns:
         return 0
