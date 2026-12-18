@@ -1,4 +1,13 @@
 {
+    "/python/max-lit-time/": {
+        "id": 501,
+        "title": "maxLitTime",
+        "summary": "Using python to keep the lights on: cassidoo's interview question of the week (2026-12-14).",
+        "tags": [
+            "python",
+            "cassidoo"
+        ]
+    },
     "/ruby/simplify-route/": {
         "id": 500,
         "title": "simplifyRoute",
