@@ -2,5 +2,8 @@
     "name": "maxLitTime",
     "description": "Using python to keep the lights on: cassidoo's interview question of the week (2026-12-14).",
     "categories": "python, cassidoo",
-    "relative_path": "python/max-lit-time"
+    "relative_path": "python/max-lit-time",
+    "updated_at": "2026-12-18T04:27:00Z",
+    "created_at": "2026-12-18T04:27:00Z",
+    "id": "#501"
 }

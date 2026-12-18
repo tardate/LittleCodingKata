@@ -1,4 +1,4 @@
-# #xxx maxLitTime
+# #501 maxLitTime
 
 Using python to keep the lights on: cassidoo's interview question of the week (2026-12-14).
 
