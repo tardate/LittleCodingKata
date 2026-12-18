@@ -4,7 +4,7 @@ from sys import stderr
 import json
 
 
-def maxLitTime(lanterns, batteries):
+def maxLitTimeLPT(lanterns, batteries):
     sorted_batteries = sorted(batteries, reverse=True)
     light_charges = [0] * lanterns
     battery_assignments = [[] for _ in range(lanterns)]
@@ -16,6 +16,18 @@ def maxLitTime(lanterns, batteries):
 
     return min(light_charges)
 
+def maxLitTime(lanterns, batteries):
+    if len(batteries) < lanterns:
+        return 0
+
+    batteries.sort()
+    total_charge = sum(batteries)
+
+    while batteries[-1] > total_charge // lanterns:
+        total_charge -= batteries.pop()
+        lanterns -= 1
+
+    return total_charge // lanterns
 
 if __name__ == '__main__':
     if len(argv) == 3:

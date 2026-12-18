@@ -84,13 +84,56 @@ We can keep the 2 lanterns on for 4 minutes by getting clever like this:
 | 4      | Lamp 1    | x         | Lamp 2    |
 | 5      | x         | x         | Lamp 2    |
 
+### Revised Solution
+
+Let's reconsider. We can swap batteries around, as long as we have enough batteries for all lanterns.
+
+If the largest battery has a lifetime greater than the average charge available per lantern, we can dedicate it to one lantern and use the batteries to power the remainder.
+
+Once the largest remaining battery is less than or equal to the average charge available per lantern,
+the remaining batteries can be swapped around to use all their charge.
+
+Here's an implementation:
+
+```python
+def maxLitTime(lanterns, batteries):
+    if len(batteries) < lanterns:
+        return 0
+
+    batteries.sort()
+    total_charge = sum(batteries)
+
+    while batteries[-1] > total_charge // lanterns:
+        total_charge -= batteries.pop()
+        lanterns -= 1
+
+    return total_charge // lanterns
+```
+
+And that's now giving correct results for the given examples:
+
+```sh
+$ ./challenge.py 2 '[3, 3, 3]' 2> /dev/null
+4
+$ ./challenge.py 3 '[10, 10, 3, 5]' 2> /dev/null
+8
+$ ./challenge.py 2 '[100, 1, 1]' 2> /dev/null
+2
+$ ./challenge.py 3 '[100, 100]' 2> /dev/null
+0
+```
+
 ### Tests
 
 I've setup some validation in [test_challenge.py](./test_challenge.py):
 
 ```sh
 $ ./test_challenge.py
-...
+....x...
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK (expected failures=1)
 ```
 
 ### Final Code
@@ -98,6 +141,48 @@ $ ./test_challenge.py
 Final code is in [challenge.py](./challenge.py):
 
 ```python
+#! /usr/bin/env python
+from sys import argv
+from sys import stderr
+import json
+
+
+def maxLitTimeLPT(lanterns, batteries):
+    sorted_batteries = sorted(batteries, reverse=True)
+    light_charges = [0] * lanterns
+    battery_assignments = [[] for _ in range(lanterns)]
+
+    for duration in sorted_batteries:
+        on_the_blink = light_charges.index(min(light_charges))
+        battery_assignments[on_the_blink].append(duration)
+        light_charges[on_the_blink] += duration
+
+    return min(light_charges)
+
+def maxLitTime(lanterns, batteries):
+    if len(batteries) < lanterns:
+        return 0
+
+    batteries.sort()
+    total_charge = sum(batteries)
+
+    while batteries[-1] > total_charge // lanterns:
+        total_charge -= batteries.pop()
+        lanterns -= 1
+
+    return total_charge // lanterns
+
+if __name__ == '__main__':
+    if len(argv) == 3:
+        lanterns = int(argv[1])
+        batteries = json.loads(argv[2])
+        print("# Given:", file=stderr)
+        print("# * lanterns:", lanterns, file=stderr)
+        print("# * batteries:", batteries, file=stderr)
+        print("# Result:", file=stderr)
+        print(maxLitTime(lanterns, batteries))
+    else:
+        print("Usage: challenge.py <no-of-lanterns> '<csv-batteries>'", file=stderr)
 ```
 
 ## Credits and References
